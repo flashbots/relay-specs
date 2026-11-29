@@ -19,6 +19,10 @@ post:
     * The `message`, which does not include the transactions, will be made
       public via the data API, allowing anyone to verify the builder signature.
     
+    * The relay rejects a submission whose builder signature does not verify
+      under `builder_pubkey`; such a submission does not overwrite a previous
+      one.
+
     * Any new submission by a builder will overwrite a previous one by the same
       `builder_pubkey`, even if it is less profitable.
   tags:
