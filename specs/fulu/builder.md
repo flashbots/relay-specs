@@ -18,7 +18,7 @@ specification.
 
 | Name | Value |
 | - | - |
-| `FIELD_ELEMENTS_PER_EXT_BLOB` | `uint64(2**13)` (= 8192)| Number of field elements in a Reed-Solomon extended blob |
+| `CELLS_PER_EXT_BLOB` | `uint64(2**7)` (= 128)| Number of cells in an extended blob |
 
 
 ## Containers
@@ -29,7 +29,7 @@ specification.
 class BlobsBundle(Container):
     commitments: List[KZGCommitment, MAX_BLOB_COMMITMENTS_PER_BLOCK]
     # [Modified in Fulu:EIP7594]
-    proofs: List[KZGProof, FIELD_ELEMENTS_PER_EXT_BLOB * MAX_BLOB_COMMITMENTS_PER_BLOCK]
+    proofs: List[KZGProof, CELLS_PER_EXT_BLOB * MAX_BLOB_COMMITMENTS_PER_BLOCK]
     blobs: List[Blob, MAX_BLOB_COMMITMENTS_PER_BLOCK]
 ```
 
